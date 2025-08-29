@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Job Notification</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      width: 380px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .linkedin-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .linkedin-logo img {
+      width: 90px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #000;
+    }
+
+    .description {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .job-card {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .job-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      margin-right: 10px;
+      object-fit: cover;
+    }
+
+    .job-info {
+      font-size: 14px;
+    }
+
+    .job-info a {
+      color: #0073b1;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .job-info a:hover {
+      text-decoration: underline;
+    }
+
+    .job-company {
+      color: #333;
+      font-size: 13px;
+    }
+
+    .section-subtitle {
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #000;
+    }
+
+    .similar-job {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .similar-job img {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      margin-right: 10px;
+      object-fit: cover;
+    }
+
+    .similar-info {
+      font-size: 14px;
+    }
+
+    .similar-info a {
+      color: #0073b1;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .similar-info a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+</head>
+<body>
+  <div class="card">
+    <!-- Header -->
+    <div class="linkedin-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn Logo">
+      <div class="header-icons">
+        <span>🔔</span>
+        <span>💬</span>
+      </div>
+    </div>
+
+    <!-- Application Viewed -->
+    <div class="section-title">Your application was viewed</div>
+    <div class="description">
+      Great job getting noticed by the hiring team at 
+      <span th:text="${companyName}">ALTIORA INFOTECH</span>
+    </div>
+
+    <!-- Job Card -->
+    <div class="job-card">
+      <img th:src="${companyLogo}" alt="Company Logo">
+      <div class="job-info">
+        <a th:href="@{/job/{id}(id=${jobId})}" th:text="${jobTitle}">Back End Developer</a><br>
+        <span class="job-company" th:text="${companyName}">ALTIORA INFOTECH</span> · 
+        <span class="job-company" th:text="${location}">Chandigarh, India</span><br>
+        <span class="job-company" th:text="'Applied on ' + ${appliedDate}">Applied on Aug 29</span>
+      </div>
+    </div>
+
+    <!-- Similar Jobs -->
+    <div class="section-subtitle">Explore similar jobs recommended for you</div>
+
+    <div class="similar-job" th:each="job : ${similarJobs}">
+      <img th:src="${job.logo}" alt="Job Logo">
+      <div class="similar-info">
+        <a th:text="${job.title}" href="#"></a><br>
+        <span th:text="${job.company} + ' · ' + ${job.location}">TRX · India</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
